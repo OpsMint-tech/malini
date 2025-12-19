@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Log Monitoring System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-icon">🤖</span>
+                    AI Log Monitor
+                </h1>
+                <div class="connection-status" id="connectionStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Connecting...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Statistics Dashboard -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <div class="stat-label">Total Logs</div>
+                    <div class="stat-value" id="totalLogs">0</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-content">
+                    <div class="stat-label">Anomalies Detected</div>
+                    <div class="stat-value" id="anomalyCount">0</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">❌</div>
+                <div class="stat-content">
+                    <div class="stat-label">Error Rate</div>
+                    <div class="stat-value" id="errorRate">0%</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-content">
+                    <div class="stat-label">Avg Response Time</div>
+                    <div class="stat-value" id="avgResponseTime">0ms</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Log Viewer -->
+        <div class="log-viewer">
+            <div class="log-header">
+                <h2>Live Log Stream</h2>
+                <div class="log-controls">
+                    <button class="btn btn-secondary" id="clearLogs">
+                        <span>🗑️</span> Clear
+                    </button>
+                    <button class="btn btn-secondary" id="toggleAutoScroll">
+                        <span>📜</span> Auto-scroll: ON
+                    </button>
+                </div>
+            </div>
+            
+            <div class="log-container" id="logContainer">
+                <div class="no-logs">
+                    <div class="no-logs-icon">📡</div>
+                    <div class="no-logs-text">Waiting for logs...</div>
+                    <div class="no-logs-subtext">Connect your server to start streaming</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Real-time AI-powered log monitoring with zero persistence • Built with FastAPI & WebSockets</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
